@@ -18,4 +18,21 @@ class SavachaTest(TimeStampedModel):
     qolgan = models.PositiveIntegerField(null=True, blank=True)
     sotuvda_borligi = models.BooleanField(default=False)
 
-a = 2
+class UzumMarket(TimeStampedModel):
+    rasm = models.ImageField(null=True, blank=True)
+class User(TimeStampedModel):
+    ism = models.CharField(null=True, blank=True)
+    def __str__(self):
+        return str(self.ism)
+class Book(TimeStampedModel):
+    title = models.CharField(null=True, blank=True)
+    def __str__(self):
+        return str(self.title)
+class UserBook(TimeStampedModel):
+    name = models.CharField(null=True, blank=True)
+    # user = models.OneToOneField(User, on_delete=models.SET_NULL, null=True, blank=True)
+    # book = models.OneToOneField(Book, on_delete=models.CASCADE, null=True, blank=True)
+    # user = models.ForeignKey(User, on_delete=models.CASCADE)
+    # book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    user = models.ManyToManyField(User)
+    book = models.ManyToManyField(Book)
