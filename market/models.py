@@ -17,3 +17,5 @@ class SavachaTest(TimeStampedModel):
     narxi = models.DecimalField(max_digits=10, decimal_places=5,null=True, blank=True)
     qolgan = models.PositiveIntegerField(null=True, blank=True)
     sotuvda_borligi = models.BooleanField(default=False)
+
+a = 2
